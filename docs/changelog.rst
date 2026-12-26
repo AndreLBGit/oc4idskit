@@ -9,6 +9,11 @@ Added
 
 -  Add support for Python 3.13, 3.14, 3.15.
 
+Fixed
+~~~~~
+
+-  Preserve ``tender.numberOfTenderers`` in the default OCDS conversion, including zero.
+
 Removed
 ~~~~~~~
 

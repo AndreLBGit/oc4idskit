@@ -1,6 +1,8 @@
 import copy
 import json
 
+import pytest
+
 from oc4idskit import transforms
 from tests import read
 
@@ -917,6 +919,21 @@ def test_procurment_process():
     )
 
     assert output["contractingProcesses"][0]["summary"]["tender"] == releases[0]["tender"]
+
+
+@pytest.mark.parametrize("count", [0, 3])
+def test_default_transforms_preserve_tenderer_count(count):
+    release = {
+        "ocid": "ocds-213czf-1",
+        "id": "1",
+        "tag": ["tender"],
+        "date": "2001-02-03T04:05:06Z",
+        "tender": {"procurementMethod": "open", "numberOfTenderers": count},
+    }
+
+    output = transforms.run_transforms({}, [release], "1")
+
+    assert output["contractingProcesses"][0]["summary"]["tender"] == release["tender"]
 
 
 def test_number_of_tenderers():

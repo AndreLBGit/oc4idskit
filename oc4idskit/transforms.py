@@ -541,7 +541,7 @@ def number_of_tenderers(state):
         input_tender = check_type(compiled_release.get("tender"), dict)
         if input_tender:
             numberoftenderers = input_tender.get("numberOfTenderers")
-            if numberoftenderers:
+            if numberoftenderers is not None:
                 contracting_process["summary"].setdefault("tender", {})
                 contracting_process["summary"]["tender"]["numberOfTenderers"] = numberoftenderers
 
@@ -918,6 +918,7 @@ TRANSFORM_LIST = [
     administrative_entity,
     contract_status,
     procurement_process,
+    number_of_tenderers,
     location,
     location_from_items,
     budget,
